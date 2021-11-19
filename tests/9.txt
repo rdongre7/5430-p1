@@ -1,0 +1,6 @@
+# Subject can add take privileges for preexisting subject
+Add, s1, o1, R
+Add, s2, o1, R
+Add, s1, s2, T
+## Query, s1, s2, T YES
+Query, s1, s2, T YES

@@ -1,0 +1,4 @@
+# Subject can add write privileges for new object
+Add, s1, o1, W
+## Query, s1, o1, W YES
+Query, s1, o1, W YES

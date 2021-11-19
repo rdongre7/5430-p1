@@ -1,0 +1,10 @@
+# Circular chain works when privileges added later
+Add, s2, s1, T
+Add, s3, s2, T 
+Add, s4, s3, T
+Add, s5, s4, T
+Add, s1, s5, T
+Add, s1, o1, R 
+Add, s1, o2, R
+## Query, s4, o2, R YES
+Query, s4, o2, R

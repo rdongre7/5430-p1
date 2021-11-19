@@ -1,0 +1,5 @@
+# Adding read privileges from an existing subject is not a valid command
+Add, s1, o1, R
+Add, s2, o2, R
+## Query, s1, s2, R
+Query, s1, s2, R

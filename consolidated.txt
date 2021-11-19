@@ -1,0 +1,100 @@
+# Subject can add read privileges for new object
+Add, s1, o1, R
+## Query, s1, o1, R YES
+Query, s1, o1, R
+
+# Example trivial input file
+Add, s1, o1, R
+Add, s2, o1, W
+## Query, s1, o1, R YES
+Query, s1, o1, R
+
+# Direct chain with 2 subjects 
+Add, s1, o1, R
+Add, s2, s1, T
+## Query, s2, o1, R YES
+Query, s2, o1, R
+
+# Direct chain with 2 subjects, propagates privileges
+Add, s2, s1, T
+Add, s1, o1, R
+## Query, s2, o1, R YES
+Query, s2, o1, R
+
+# Circular chain
+Add, s2, s1, T
+Add, s3, s2, T 
+Add, s4, s3, T
+Add, s5, s4, T
+Add, s1, s5, T
+Add, s4, o1, R
+## Query, s4, o1, R YES
+Query, s4, o1, R
+
+# Circular chain doesn't work
+Add, s2, s1, T
+Add, s3, s2, T 
+Add, s4, s3, T
+Add, s5, s4, T
+Add, s1, s5, T
+## Query, s1, o1, R NO
+Query, s1, o1, R
+
+# Circular chain works when privileges added later
+Add, s2, s1, T
+Add, s3, s2, T 
+Add, s4, s3, T
+Add, s5, s4, T
+Add, s1, s5, T
+Add, s1, o1, R 
+Add, s1, o2, R
+## Query, s4, o2, R YES
+Query, s4, o2, R
+
+# Subject can add write privileges for new object
+Add, s1, o1, W
+## Query, s1, o1, W YES
+Query, s1, o1, W
+
+# Adding read privileges from an existing subject is not a valid command
+Add, s1, o1, R
+Add, s2, o2, R
+## Query, s1, s2, R
+Query, s1, s2, R
+
+# Adding write privileges from an existing subject is not a valid command
+Add, s1, o1, W
+Add, s2, o2, W
+## Query, s1, s2, W
+Query, s1, s2, W
+
+# Subject can add take privileges for new subject
+Add, s1, o1, R
+Add, s1, s2, T
+## Query, s1, s2, T YES
+Query, s1, s2, T
+
+# Adding take privileges from an existing object is not a valid command
+Add, s1, o1, R
+## Query, s1, o1, T
+Query, s1, o1, T
+
+# Subject can add read privileges for preexisting object
+Add, s1, o1, R
+Add, s2, o1, R
+## Query, s2, o1, R YES
+Query, s2, o1, R
+
+# Subject can add write privileges for preexisting object
+Add, s1, o1, W
+Add, s2, o1, W
+## Query, s2, o1, W YES
+Query, s2, o1, W
+
+# Subject can add take privileges for preexisting subject
+Add, s1, o1, R
+Add, s2, o1, R
+Add, s1, s2, T
+## Query, s1, s2, T YES
+Query, s1, s2, T YES
+

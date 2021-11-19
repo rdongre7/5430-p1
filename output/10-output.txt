@@ -1,0 +1,5 @@
+# Example trivial input file
+Add, s1, o1, R
+Add, s2, o1, W
+## Query, s1, o1, R YES
+Query, s1, o1, R YES
