@@ -1,4 +1,4 @@
-#!/bin/sh
+#! /bin/bash
 if [[ $3 == run_tests ]]
 then
   python3 test.py $1 $2
