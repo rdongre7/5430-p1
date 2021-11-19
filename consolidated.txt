@@ -21,17 +21,17 @@ Add, s1, o1, R
 ## Query, s2, o1, R YES
 Query, s2, o1, R
 
-# Circular chain
+# Cyclical chain takes privileges
 Add, s2, s1, T
 Add, s3, s2, T 
 Add, s4, s3, T
 Add, s5, s4, T
 Add, s1, s5, T
-Add, s4, o1, R
+Add, s5, o1, R
 ## Query, s4, o1, R YES
 Query, s4, o1, R
 
-# Circular chain doesn't work
+# Cyclical chain doesn't take privs, but doesn't time out
 Add, s2, s1, T
 Add, s3, s2, T 
 Add, s4, s3, T
@@ -40,7 +40,7 @@ Add, s1, s5, T
 ## Query, s1, o1, R NO
 Query, s1, o1, R
 
-# Circular chain works when privileges added later
+# Circular chain takes privs when privs added later
 Add, s2, s1, T
 Add, s3, s2, T 
 Add, s4, s3, T
@@ -50,6 +50,577 @@ Add, s1, o1, R
 Add, s1, o2, R
 ## Query, s4, o2, R YES
 Query, s4, o2, R
+
+# Scalability test - 1 subject, 40 files
+Add, s1, o1, R
+Add, s1, o2, R
+Add, s1, o3, R
+Add, s1, o4, R
+Add, s1, o5, R
+Add, s1, o6, R
+Add, s1, o7, R
+Add, s1, o8, R
+Add, s1, o9, R
+Add, s1, o10, R
+Add, s1, o11, R
+Add, s1, o12, R
+Add, s1, o13, R
+Add, s1, o14, R
+Add, s1, o15, R
+Add, s1, o16, R
+Add, s1, o17, R
+Add, s1, o18, R
+Add, s1, o19, R
+Add, s1, o20, R
+Add, s1, o21, R
+Add, s1, o22, R
+Add, s1, o23, R
+Add, s1, o24, R
+Add, s1, o25, R
+Add, s1, o26, R
+Add, s1, o27, R
+Add, s1, o28, R
+Add, s1, o29, R
+Add, s1, o30, R
+Add, s1, o31, R
+Add, s1, o32, R
+Add, s1, o33, R
+Add, s1, o34, R
+Add, s1, o35, R
+Add, s1, o36, R
+Add, s1, o37, R
+Add, s1, o38, R
+Add, s1, o39, R
+Add, s1, o40, R
+## Query, s1, o1, R YES
+Query, s1, o1, R
+## Query, s1, o2, R YES
+Query, s1, o2, R
+## Query, s1, o3, R YES
+Query, s1, o3, R
+## Query, s1, o4, R YES
+Query, s1, o4, R
+## Query, s1, o5, R YES
+Query, s1, o5, R
+## Query, s1, o6, R YES
+Query, s1, o6, R
+## Query, s1, o7, R YES
+Query, s1, o7, R
+## Query, s1, o8, R YES
+Query, s1, o8, R
+## Query, s1, o9, R YES
+Query, s1, o9, R
+## Query, s1, o10, R YES
+Query, s1, o10, R
+## Query, s1, o11, R YES
+Query, s1, o11, R
+## Query, s1, o12, R YES
+Query, s1, o12, R
+## Query, s1, o13, R YES
+Query, s1, o13, R
+## Query, s1, o14, R YES
+Query, s1, o14, R
+## Query, s1, o15, R YES
+Query, s1, o15, R
+## Query, s1, o16, R YES
+Query, s1, o16, R
+## Query, s1, o17, R YES
+Query, s1, o17, R
+## Query, s1, o18, R YES
+Query, s1, o18, R
+## Query, s1, o19, R YES
+Query, s1, o19, R
+## Query, s1, o20, R YES
+Query, s1, o20, R
+## Query, s1, o21, R YES
+Query, s1, o21, R
+## Query, s1, o22, R YES
+Query, s1, o22, R
+## Query, s1, o23, R YES
+Query, s1, o23, R
+## Query, s1, o24, R YES
+Query, s1, o24, R
+## Query, s1, o25, R YES
+Query, s1, o25, R
+## Query, s1, o26, R YES
+Query, s1, o26, R
+## Query, s1, o27, R YES
+Query, s1, o27, R
+## Query, s1, o28, R YES
+Query, s1, o28, R
+## Query, s1, o29, R YES
+Query, s1, o29, R
+## Query, s1, o30, R YES
+Query, s1, o30, R
+## Query, s1, o31, R YES
+Query, s1, o31, R
+## Query, s1, o32, R YES
+Query, s1, o32, R
+## Query, s1, o33, R YES
+Query, s1, o33, R
+## Query, s1, o34, R YES
+Query, s1, o34, R
+## Query, s1, o35, R YES
+Query, s1, o35, R
+## Query, s1, o36, R YES
+Query, s1, o36, R
+## Query, s1, o37, R YES
+Query, s1, o37, R
+## Query, s1, o38, R YES
+Query, s1, o38, R
+## Query, s1, o39, R YES
+Query, s1, o39, R
+## Query, s1, o40, R YES
+Query, s1, o40, R
+
+
+# Scalability test - 40 subjects, 1 file
+Add, s1, o1, R
+Add, s2, o1, R
+Add, s3, o1, R
+Add, s4, o1, R
+Add, s5, o1, R
+Add, s6, o1, R
+Add, s7, o1, R
+Add, s8, o1, R
+Add, s9, o1, R
+Add, s10, o1, R
+Add, s11, o1, R
+Add, s12, o1, R
+Add, s13, o1, R
+Add, s14, o1, R
+Add, s15, o1, R
+Add, s16, o1, R
+Add, s17, o1, R
+Add, s18, o1, R
+Add, s19, o1, R
+Add, s20, o1, R
+Add, s21, o1, R
+Add, s22, o1, R
+Add, s23, o1, R
+Add, s24, o1, R
+Add, s25, o1, R
+Add, s26, o1, R
+Add, s27, o1, R
+Add, s28, o1, R
+Add, s29, o1, R
+Add, s30, o1, R
+Add, s31, o1, R
+Add, s32, o1, R
+Add, s33, o1, R
+Add, s34, o1, R
+Add, s35, o1, R
+Add, s36, o1, R
+Add, s37, o1, R
+Add, s38, o1, R
+Add, s39, o1, R
+Add, s40, o1, R
+## Query, s1, o1, R YES
+Query, s1, o1, R
+## Query, s2, o1, R YES
+Query, s2, o1, R
+## Query, s3, o1, R YES
+Query, s3, o1, R
+## Query, s4, o1, R YES
+Query, s4, o1, R
+## Query, s5, o1, R YES
+Query, s5, o1, R
+## Query, s6, o1, R YES
+Query, s6, o1, R
+## Query, s7, o1, R YES
+Query, s7, o1, R
+## Query, s8, o1, R YES
+Query, s8, o1, R
+## Query, s9, o1, R YES
+Query, s9, o1, R
+## Query, s10, o1, R YES
+Query, s10, o1, R
+## Query, s11, o1, R YES
+Query, s11, o1, R
+## Query, s12, o1, R YES
+Query, s12, o1, R
+## Query, s13, o1, R YES
+Query, s13, o1, R
+## Query, s14, o1, R YES
+Query, s14, o1, R
+## Query, s15, o1, R YES
+Query, s15, o1, R
+## Query, s16, o1, R YES
+Query, s16, o1, R
+## Query, s17, o1, R YES
+Query, s17, o1, R
+## Query, s18, o1, R YES
+Query, s18, o1, R
+## Query, s19, o1, R YES
+Query, s19, o1, R
+## Query, s20, o1, R YES
+Query, s20, o1, R
+## Query, s21, o1, R YES
+Query, s21, o1, R
+## Query, s22, o1, R YES
+Query, s22, o1, R
+## Query, s23, o1, R YES
+Query, s23, o1, R
+## Query, s24, o1, R YES
+Query, s24, o1, R
+## Query, s25, o1, R YES
+Query, s25, o1, R
+## Query, s26, o1, R YES
+Query, s26, o1, R
+## Query, s27, o1, R YES
+Query, s27, o1, R
+## Query, s28, o1, R YES
+Query, s28, o1, R
+## Query, s29, o1, R YES
+Query, s29, o1, R
+## Query, s30, o1, R YES
+Query, s30, o1, R
+## Query, s31, o1, R YES
+Query, s31, o1, R
+## Query, s32, o1, R YES
+Query, s32, o1, R
+## Query, s33, o1, R YES
+Query, s33, o1, R
+## Query, s34, o1, R YES
+Query, s34, o1, R
+## Query, s35, o1, R YES
+Query, s35, o1, R
+## Query, s36, o1, R YES
+Query, s36, o1, R
+## Query, s37, o1, R YES
+Query, s37, o1, R
+## Query, s38, o1, R YES
+Query, s38, o1, R
+## Query, s39, o1, R YES
+Query, s39, o1, R
+## Query, s40, o1, R YES
+Query, s40, o1, R
+
+
+# Scalability test with chain - 40 subjects, last subject has 40 files
+Add, s1, s2, T
+Add, s2, s3, T
+Add, s3, s4, T
+Add, s4, s5, T
+Add, s5, s6, T
+Add, s6, s7, T
+Add, s7, s8, T
+Add, s8, s9, T
+Add, s9, s10, T
+Add, s10, s11, T
+Add, s11, s12, T
+Add, s12, s13, T
+Add, s13, s14, T
+Add, s14, s15, T
+Add, s15, s16, T
+Add, s16, s17, T
+Add, s17, s18, T
+Add, s18, s19, T
+Add, s19, s20, T
+Add, s20, s21, T
+Add, s21, s22, T
+Add, s22, s23, T
+Add, s23, s24, T
+Add, s24, s25, T
+Add, s25, s26, T
+Add, s26, s27, T
+Add, s27, s28, T
+Add, s28, s29, T
+Add, s29, s30, T
+Add, s30, s31, T
+Add, s31, s32, T
+Add, s32, s33, T
+Add, s33, s34, T
+Add, s34, s35, T
+Add, s35, s36, T
+Add, s36, s37, T
+Add, s37, s38, T
+Add, s38, s39, T
+Add, s39, s40, T
+Add, s40, o1, R
+Add, s40, o2, R
+Add, s40, o3, R
+Add, s40, o4, R
+Add, s40, o5, R
+Add, s40, o6, R
+Add, s40, o7, R
+Add, s40, o8, R
+Add, s40, o9, R
+Add, s40, o10, R
+Add, s40, o11, R
+Add, s40, o12, R
+Add, s40, o13, R
+Add, s40, o14, R
+Add, s40, o15, R
+Add, s40, o16, R
+Add, s40, o17, R
+Add, s40, o18, R
+Add, s40, o19, R
+Add, s40, o20, R
+Add, s40, o21, R
+Add, s40, o22, R
+Add, s40, o23, R
+Add, s40, o24, R
+Add, s40, o25, R
+Add, s40, o26, R
+Add, s40, o27, R
+Add, s40, o28, R
+Add, s40, o29, R
+Add, s40, o30, R
+Add, s40, o31, R
+Add, s40, o32, R
+Add, s40, o33, R
+Add, s40, o34, R
+Add, s40, o35, R
+Add, s40, o36, R
+Add, s40, o37, R
+Add, s40, o38, R
+Add, s40, o39, R
+Add, s40, o40, R
+## Query, s1, o1, R YES
+Query, s1, o1, R
+## Query, s1, o2, R YES
+Query, s1, o2, R
+## Query, s1, o3, R YES
+Query, s1, o3, R
+## Query, s1, o4, R YES
+Query, s1, o4, R
+## Query, s1, o5, R YES
+Query, s1, o5, R
+## Query, s1, o6, R YES
+Query, s1, o6, R
+## Query, s1, o7, R YES
+Query, s1, o7, R
+## Query, s1, o8, R YES
+Query, s1, o8, R
+## Query, s1, o9, R YES
+Query, s1, o9, R
+## Query, s1, o10, R YES
+Query, s1, o10, R
+## Query, s1, o11, R YES
+Query, s1, o11, R
+## Query, s1, o12, R YES
+Query, s1, o12, R
+## Query, s1, o13, R YES
+Query, s1, o13, R
+## Query, s1, o14, R YES
+Query, s1, o14, R
+## Query, s1, o15, R YES
+Query, s1, o15, R
+## Query, s1, o16, R YES
+Query, s1, o16, R
+## Query, s1, o17, R YES
+Query, s1, o17, R
+## Query, s1, o18, R YES
+Query, s1, o18, R
+## Query, s1, o19, R YES
+Query, s1, o19, R
+## Query, s1, o20, R YES
+Query, s1, o20, R
+## Query, s1, o21, R YES
+Query, s1, o21, R
+## Query, s1, o22, R YES
+Query, s1, o22, R
+## Query, s1, o23, R YES
+Query, s1, o23, R
+## Query, s1, o24, R YES
+Query, s1, o24, R
+## Query, s1, o25, R YES
+Query, s1, o25, R
+## Query, s1, o26, R YES
+Query, s1, o26, R
+## Query, s1, o27, R YES
+Query, s1, o27, R
+## Query, s1, o28, R YES
+Query, s1, o28, R
+## Query, s1, o29, R YES
+Query, s1, o29, R
+## Query, s1, o30, R YES
+Query, s1, o30, R
+## Query, s1, o31, R YES
+Query, s1, o31, R
+## Query, s1, o32, R YES
+Query, s1, o32, R
+## Query, s1, o33, R YES
+Query, s1, o33, R
+## Query, s1, o34, R YES
+Query, s1, o34, R
+## Query, s1, o35, R YES
+Query, s1, o35, R
+## Query, s1, o36, R YES
+Query, s1, o36, R
+## Query, s1, o37, R YES
+Query, s1, o37, R
+## Query, s1, o38, R YES
+Query, s1, o38, R
+## Query, s1, o39, R YES
+Query, s1, o39, R
+## Query, s1, o40, R YES
+Query, s1, o40, R
+
+
+# Scalability test with cycle - 40 subjects, first subject has 40 files
+Add, s1, s2, T
+Add, s2, s3, T
+Add, s3, s4, T
+Add, s4, s5, T
+Add, s5, s6, T
+Add, s6, s7, T
+Add, s7, s8, T
+Add, s8, s9, T
+Add, s9, s10, T
+Add, s10, s11, T
+Add, s11, s12, T
+Add, s12, s13, T
+Add, s13, s14, T
+Add, s14, s15, T
+Add, s15, s16, T
+Add, s16, s17, T
+Add, s17, s18, T
+Add, s18, s19, T
+Add, s19, s20, T
+Add, s20, s21, T
+Add, s21, s22, T
+Add, s22, s23, T
+Add, s23, s24, T
+Add, s24, s25, T
+Add, s25, s26, T
+Add, s26, s27, T
+Add, s27, s28, T
+Add, s28, s29, T
+Add, s29, s30, T
+Add, s30, s31, T
+Add, s31, s32, T
+Add, s32, s33, T
+Add, s33, s34, T
+Add, s34, s35, T
+Add, s35, s36, T
+Add, s36, s37, T
+Add, s37, s38, T
+Add, s38, s39, T
+Add, s39, s40, T
+Add, s40, s1, T
+Add, s1, o1, R
+Add, s1, o2, R
+Add, s1, o3, R
+Add, s1, o4, R
+Add, s1, o5, R
+Add, s1, o6, R
+Add, s1, o7, R
+Add, s1, o8, R
+Add, s1, o9, R
+Add, s1, o10, R
+Add, s1, o11, R
+Add, s1, o12, R
+Add, s1, o13, R
+Add, s1, o14, R
+Add, s1, o15, R
+Add, s1, o16, R
+Add, s1, o17, R
+Add, s1, o18, R
+Add, s1, o19, R
+Add, s1, o20, R
+Add, s1, o21, R
+Add, s1, o22, R
+Add, s1, o23, R
+Add, s1, o24, R
+Add, s1, o25, R
+Add, s1, o26, R
+Add, s1, o27, R
+Add, s1, o28, R
+Add, s1, o29, R
+Add, s1, o30, R
+Add, s1, o31, R
+Add, s1, o32, R
+Add, s1, o33, R
+Add, s1, o34, R
+Add, s1, o35, R
+Add, s1, o36, R
+Add, s1, o37, R
+Add, s1, o38, R
+Add, s1, o39, R
+Add, s1, o40, R
+## Query, s2, o1, R YES
+Query, s2, o1, R
+## Query, s2, o2, R YES
+Query, s2, o2, R
+## Query, s2, o3, R YES
+Query, s2, o3, R
+## Query, s2, o4, R YES
+Query, s2, o4, R
+## Query, s2, o5, R YES
+Query, s2, o5, R
+## Query, s2, o6, R YES
+Query, s2, o6, R
+## Query, s2, o7, R YES
+Query, s2, o7, R
+## Query, s2, o8, R YES
+Query, s2, o8, R
+## Query, s2, o9, R YES
+Query, s2, o9, R
+## Query, s2, o10, R YES
+Query, s2, o10, R
+## Query, s2, o11, R YES
+Query, s2, o11, R
+## Query, s2, o12, R YES
+Query, s2, o12, R
+## Query, s2, o13, R YES
+Query, s2, o13, R
+## Query, s2, o14, R YES
+Query, s2, o14, R
+## Query, s2, o15, R YES
+Query, s2, o15, R
+## Query, s2, o16, R YES
+Query, s2, o16, R
+## Query, s2, o17, R YES
+Query, s2, o17, R
+## Query, s2, o18, R YES
+Query, s2, o18, R
+## Query, s2, o19, R YES
+Query, s2, o19, R
+## Query, s2, o20, R YES
+Query, s2, o20, R
+## Query, s2, o21, R YES
+Query, s2, o21, R
+## Query, s2, o22, R YES
+Query, s2, o22, R
+## Query, s2, o23, R YES
+Query, s2, o23, R
+## Query, s2, o24, R YES
+Query, s2, o24, R
+## Query, s2, o25, R YES
+Query, s2, o25, R
+## Query, s2, o26, R YES
+Query, s2, o26, R
+## Query, s2, o27, R YES
+Query, s2, o27, R
+## Query, s2, o28, R YES
+Query, s2, o28, R
+## Query, s2, o29, R YES
+Query, s2, o29, R
+## Query, s2, o30, R YES
+Query, s2, o30, R
+## Query, s2, o31, R YES
+Query, s2, o31, R
+## Query, s2, o32, R YES
+Query, s2, o32, R
+## Query, s2, o33, R YES
+Query, s2, o33, R
+## Query, s2, o34, R YES
+Query, s2, o34, R
+## Query, s2, o35, R YES
+Query, s2, o35, R
+## Query, s2, o36, R YES
+Query, s2, o36, R
+## Query, s2, o37, R YES
+Query, s2, o37, R
+## Query, s2, o38, R YES
+Query, s2, o38, R
+## Query, s2, o39, R YES
+Query, s2, o39, R
+## Query, s2, o40, R YES
+Query, s2, o40, R
+
 
 # Subject can add write privileges for new object
 Add, s1, o1, W

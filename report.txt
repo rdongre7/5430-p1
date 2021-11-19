@@ -2,9 +2,13 @@
 10.txt - Example trivial input file - SUCCESS
 11.txt - Direct chain with 2 subjects - SUCCESS
 12.txt - Direct chain with 2 subjects, propagates privileges - SUCCESS
-13.txt - Circular chain - SUCCESS
-14.txt - Circular chain doesn't work - SUCCESS
-15.txt - Circular chain works when privileges added later - SUCCESS
+13.txt - Cyclical chain takes privileges - SUCCESS
+14.txt - Cyclical chain doesn't take privs, but doesn't time out - SUCCESS
+15.txt - Circular chain takes privs when privs added later - SUCCESS
+16.txt - Scalability test - 1 subject, 40 files - SUCCESS
+17.txt - Scalability test - 40 subjects, 1 file - SUCCESS
+18.txt - Scalability test with chain - 40 subjects, last subject has 40 files - SUCCESS
+19.txt - Scalability test with cycle - 40 subjects, first subject has 40 files - SUCCESS
 2.txt - Subject can add write privileges for new object - SUCCESS
 3.txt - Adding read privileges from an existing subject is not a valid command - SUCCESS
 4.txt - Adding write privileges from an existing subject is not a valid command - SUCCESS

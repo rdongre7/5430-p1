@@ -1,4 +1,4 @@
-# Circular chain doesn't work
+# Cyclical chain doesn't take privs, but doesn't time out
 Add, s2, s1, T
 Add, s3, s2, T
 Add, s4, s3, T

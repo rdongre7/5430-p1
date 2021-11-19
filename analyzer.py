@@ -1,4 +1,4 @@
-from collections import defaultdict
+from collections import defaultdict, deque
 import sys
 import os
 
@@ -18,7 +18,7 @@ class System:
     def __init__(self):
 
         # Maps a name of a subject to a Subject object. This allows for
-        # propagation of access. In other words, by referring to subject objects
+        # propagation of access. In other words, by referring to subjects
         # as references instead of just by the immutable name, we can ensure that
         # privs are updated for subject s1 even if s1 is granted "take" access to
         # subject s2 before more privileges are added to s2.
@@ -51,17 +51,19 @@ class System:
     # O(N) where N = total number of subjects.
 
     def query(self, subj_name, obj, priv):
-        visited = set()
-        remaining = [subj_name]
+        # V = number of subjects, E = number of "take" privileges (since an edge is created for each "take" privilege)
+        visited = set()  # size O(V)
+        remaining = deque([subj_name])
         while len(remaining) != 0:
-            curr_name = remaining.pop()
-            visited.add(curr_name)
-            curr = self.subjects[curr_name]
-            if obj in curr.privs[priv]:
-                return "YES"
-            for subj_name in curr.privs["T"]:
-                if subj_name not in visited and subj_name in self.subjects:
-                    remaining.append(subj_name)
+            curr_name = remaining.popleft()  # O(1)
+            if curr_name not in visited:  # O(1)
+                visited.add(curr_name)
+                curr = self.subjects[curr_name]
+                if obj in curr.privs[priv]:
+                    return "YES"
+                for subj_name in curr.privs["T"]:  # goes through each edge
+                    if subj_name not in visited:
+                        remaining.append(subj_name)  # O(1)
         return "NO"
 
 
@@ -97,11 +99,14 @@ def parse_input():
             input_filename) if os.path.isfile(os.path.join(input_filename, f))]
         if not os.path.exists(base_output_filename):
             os.makedirs(base_output_filename)
-    else:
+    elif len(sys.argv) == 3:
         input_files = [input_filename]
         dir = os.path.dirname(base_output_filename)
         if not os.path.exists(dir):
             os.makedirs(dir)
+    else:
+        print("Unsupported arguments")
+        return
 
     for file in input_files:
         try:

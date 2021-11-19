@@ -1,9 +1,9 @@
-# Circular chain
+# Cyclical chain takes privileges
 Add, s2, s1, T
 Add, s3, s2, T
 Add, s4, s3, T
 Add, s5, s4, T
 Add, s1, s5, T
-Add, s4, o1, R
+Add, s5, o1, R
 ## Query, s4, o1, R YES
 Query, s4, o1, R YES
