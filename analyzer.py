@@ -1,6 +1,7 @@
 from collections import defaultdict, deque
 import sys
 import os
+import time
 
 
 class Subject:
@@ -39,42 +40,32 @@ class System:
                     return subj_name not in self.objects and obj not in self.objects
         return False
 
-    # DFS has O(V) time complexity where V = number of nodes.
-    # While we do technically traverse through the privilege list that the subject
-    # maintains in order to find out whether the required privilege is within the
-    # current subject's privileges, these privileges are stored using a set which
-    # has amortized O(1) time complexity. Thus, this doesn't contribute to
-    # overall time complexity of the query operation.
-    # What does contribute is number of subjects.
-    # Here, each subject is a node, forming a directed graph between subjects.
-    # Thus, the time complexity of the query(subj_name, obj_priv) operation is
-    # O(N) where N = total number of subjects.
-
     def query(self, subj_name, obj, priv):
-        # V = number of subjects, E = number of "take" privileges (since an edge is created for each "take" privilege)
-        visited = set()  # size O(V)
+        visited = set()
         remaining = deque([subj_name])
         while len(remaining) != 0:
-            curr_name = remaining.popleft()  # O(1)
-            if curr_name not in visited:  # O(1)
+            curr_name = remaining.popleft()
+            if curr_name not in visited:
                 visited.add(curr_name)
                 curr = self.subjects[curr_name]
                 if obj in curr.privs[priv]:
                     return "YES"
-                for subj_name in curr.privs["T"]:  # goes through each edge
+                for subj_name in curr.privs["T"]:
                     if subj_name not in visited:
-                        remaining.append(subj_name)  # O(1)
+                        remaining.append(subj_name)
         return "NO"
 
 
 def analyze(input_file):
     total_output = ""
     system = System()
+    times = []
     for line in input_file:
         line = line.strip()
         output = line
         input = line.split(", ")
         if system.check_valid_command(input):
+            t = time.process_time_ns()
             command, subj_name, obj, priv = input[0], input[1], input[2], input[3]
             subj = system.subjects[subj_name]
             if priv == "T":
@@ -86,7 +77,12 @@ def analyze(input_file):
             else:
                 exists_sequence = system.query(subj_name, obj, priv)
                 output += " " + exists_sequence
+            elapsed_time = time.process_time_ns() - t
+            times.append(elapsed_time)
         total_output += output + "\n"
+    with open("time.txt", "w") as time_file:
+        for val in times:
+            time_file.write(str(val * 1e-6) + "\n")
     return total_output
 
 
