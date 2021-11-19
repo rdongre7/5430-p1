@@ -5,4 +5,5 @@ Add, s3, o3, W
 Add, s3, s2, T
 Add, s1, s2, T
 Add, s2, s1, T
+## YES
 Query, s2, o1, R

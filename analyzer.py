@@ -1,6 +1,7 @@
 # Access for all privs has O(1) time complexity
 from collections import defaultdict
 import sys
+import os
 
 # create dictionary mapping subject name to Analyzer object
 
@@ -54,30 +55,42 @@ def query(subj_name, obj, priv):
 # 1) what happens if take privilege is requested for a subject that hasn't
 # been defined yet? E.g. (A, B, T) but B doesn't yet exist
 input_filename = sys.argv[1]
-output_filename = sys.argv[2]
-with open(input_filename) as input_file:
-    total_output = ""
-    for line in input_file:
-        line = line.strip()
-        output = line
-        input = line.split(", ")
-        if check_valid_command(input):
-            command = input[0]
-            subj_name = input[1]
-            obj = input[2]
-            priv = input[3]
-            subj = subjects[subj_name]
-            if priv == "T":
-                subjects[obj]
-            else:
-                objects.add(obj)
-            if command == "Add":
-                subj.add_access(priv, obj)
-            else:
-                exists_sequence = query(subj_name, obj, priv)
-                output += " " + exists_sequence
-        total_output += output + "\n"
-
-output_file = open(output_filename, "w")
-output_file.write(total_output)
-output_file.close()
+base_output_filename = sys.argv[2]
+directory = len(sys.argv) == 4 and sys.argv[3] == "analyze_dir"
+if directory:
+    input_files = [input_filename + "/" + f for f in os.listdir(input_filename) if os.path.isfile(
+        os.path.join(input_filename, f))]
+    if not os.path.exists(base_output_filename):
+        os.makedirs(base_output_filename)
+else:
+    input_files = [input_filename]
+for file in input_files:
+    with open(file) as input_file:
+        total_output = ""
+        for line in input_file:
+            line = line.strip()
+            output = line
+            input = line.split(", ")
+            if check_valid_command(input):
+                command = input[0]
+                subj_name = input[1]
+                obj = input[2]
+                priv = input[3]
+                subj = subjects[subj_name]
+                if priv == "T":
+                    subjects[obj]
+                else:
+                    objects.add(obj)
+                if command == "Add":
+                    subj.add_access(priv, obj)
+                else:
+                    exists_sequence = query(subj_name, obj, priv)
+                    output += " " + exists_sequence
+            total_output += output + "\n"
+    if directory:
+        output_filename = base_output_filename + "/" + os.path.splitext(
+            os.path.basename(file))[0] + "_output.txt"
+    else:
+        output_filename = base_output_filename
+    with open(output_filename, "w") as output_file:
+        output_file.write(total_output)

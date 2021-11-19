@@ -3,4 +3,5 @@ Add, s2, o2, W
 Add, s2, o2, R
 Add, s1, s2, T
 Add, s2, s1, T
+## NO 
 Query, s2, o1, W

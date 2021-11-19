@@ -6,4 +6,5 @@ Add, s3, s2, T
 Add, s3, s1, T
 Add, s1, s2, T
 Add, s2, s1, T
+## YES 
 Query, s2, o2, W
