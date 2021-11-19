@@ -13,9 +13,9 @@
 - You can also input an entire directory. Execute command: `./analyze.sh <path_to_input_dir> <path_to_output_dir> analyze_dir`
   - Ex. `./analyze.sh tests output analyze_dir`. Note that this will create the output directory if it has not yet been created.
 - We have also implemented a testing framework to automatically run and detect accuracy on tests. Simply first run the "analyze.sh" script (to generate output files for each dir), then execute command: `./analyze.sh <path_to_input_dir> <path_to_output_dir> run_tests`. The report will be generated in a file called `report.txt`.
-  - Ex. `./analyze.sh tests output run_tests`. Note that this will create the output directory if it has not yet been created.
-- Finally, if you would like to run both commands sequentially, simply execute command `./analyze.sh <path_to_input_dir> <path_to_output_dir> generate_run_tests`. (This only works when directory arguments are passed in.)
-  - Ex. `./analyze.sh tests output generate_run_tests`. Note that this will create the output directory if it has not yet been created.
+  - Ex. `./analyze.sh tests output run_tests`.
+- Finally, if you would like to run both commands sequentially, simply execute command `./analyze.sh <path_to_input_dir> <path_to_output_dir> analyze_run_tests`. (This only works when directory arguments are passed in.)
+  - Ex. `./analyze.sh tests output analyze_run_tests`. Note that this will create the output directory if it has not yet been created.
 
 ### Input file format  
 
