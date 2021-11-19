@@ -1,0 +1,121 @@
+# Scalability test - 40 subjects, 1 file
+Add, s1, o1, R
+Add, s2, o1, R
+Add, s3, o1, R
+Add, s4, o1, R
+Add, s5, o1, R
+Add, s6, o1, R
+Add, s7, o1, R
+Add, s8, o1, R
+Add, s9, o1, R
+Add, s10, o1, R
+Add, s11, o1, R
+Add, s12, o1, R
+Add, s13, o1, R
+Add, s14, o1, R
+Add, s15, o1, R
+Add, s16, o1, R
+Add, s17, o1, R
+Add, s18, o1, R
+Add, s19, o1, R
+Add, s20, o1, R
+Add, s21, o1, R
+Add, s22, o1, R
+Add, s23, o1, R
+Add, s24, o1, R
+Add, s25, o1, R
+Add, s26, o1, R
+Add, s27, o1, R
+Add, s28, o1, R
+Add, s29, o1, R
+Add, s30, o1, R
+Add, s31, o1, R
+Add, s32, o1, R
+Add, s33, o1, R
+Add, s34, o1, R
+Add, s35, o1, R
+Add, s36, o1, R
+Add, s37, o1, R
+Add, s38, o1, R
+Add, s39, o1, R
+Add, s40, o1, R
+## Query, s1, o1, R YES
+Query, s1, o1, R YES
+## Query, s2, o1, R YES
+Query, s2, o1, R YES
+## Query, s3, o1, R YES
+Query, s3, o1, R YES
+## Query, s4, o1, R YES
+Query, s4, o1, R YES
+## Query, s5, o1, R YES
+Query, s5, o1, R YES
+## Query, s6, o1, R YES
+Query, s6, o1, R YES
+## Query, s7, o1, R YES
+Query, s7, o1, R YES
+## Query, s8, o1, R YES
+Query, s8, o1, R YES
+## Query, s9, o1, R YES
+Query, s9, o1, R YES
+## Query, s10, o1, R YES
+Query, s10, o1, R YES
+## Query, s11, o1, R YES
+Query, s11, o1, R YES
+## Query, s12, o1, R YES
+Query, s12, o1, R YES
+## Query, s13, o1, R YES
+Query, s13, o1, R YES
+## Query, s14, o1, R YES
+Query, s14, o1, R YES
+## Query, s15, o1, R YES
+Query, s15, o1, R YES
+## Query, s16, o1, R YES
+Query, s16, o1, R YES
+## Query, s17, o1, R YES
+Query, s17, o1, R YES
+## Query, s18, o1, R YES
+Query, s18, o1, R YES
+## Query, s19, o1, R YES
+Query, s19, o1, R YES
+## Query, s20, o1, R YES
+Query, s20, o1, R YES
+## Query, s21, o1, R YES
+Query, s21, o1, R YES
+## Query, s22, o1, R YES
+Query, s22, o1, R YES
+## Query, s23, o1, R YES
+Query, s23, o1, R YES
+## Query, s24, o1, R YES
+Query, s24, o1, R YES
+## Query, s25, o1, R YES
+Query, s25, o1, R YES
+## Query, s26, o1, R YES
+Query, s26, o1, R YES
+## Query, s27, o1, R YES
+Query, s27, o1, R YES
+## Query, s28, o1, R YES
+Query, s28, o1, R YES
+## Query, s29, o1, R YES
+Query, s29, o1, R YES
+## Query, s30, o1, R YES
+Query, s30, o1, R YES
+## Query, s31, o1, R YES
+Query, s31, o1, R YES
+## Query, s32, o1, R YES
+Query, s32, o1, R YES
+## Query, s33, o1, R YES
+Query, s33, o1, R YES
+## Query, s34, o1, R YES
+Query, s34, o1, R YES
+## Query, s35, o1, R YES
+Query, s35, o1, R YES
+## Query, s36, o1, R YES
+Query, s36, o1, R YES
+## Query, s37, o1, R YES
+Query, s37, o1, R YES
+## Query, s38, o1, R YES
+Query, s38, o1, R YES
+## Query, s39, o1, R YES
+Query, s39, o1, R YES
+## Query, s40, o1, R YES
+Query, s40, o1, R YES
