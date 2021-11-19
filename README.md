@@ -8,7 +8,7 @@
 2. Execute command: `./analyze.sh <path_to_input_file> <path_to_output_file>`
    - Ex: `./analyze.sh tests/1.txt output/1.txt`. Note that this will not run if the "output" directory has not yet been created.
 
-#### Some extras :D
+#### Extra features
 
 - You can also input an entire directory! Execute command: `./analyze.sh <path_to_input_dir> <path_to_output_dir> analyze_dir`
   - Ex. `./analyze.sh tests output analyze_dir`. Note that this will create the output directory if it has not yet been created.
