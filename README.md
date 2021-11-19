@@ -19,8 +19,8 @@
 
 ### Input file format  
 
-- Any incorrectly formatted command will be treated as a comment according to the project description.
-- However, for continuity, intentional comments should begin with a #, followed by a space (see tests for examples)
+- Any incorrectly formatted command will be treated as a comment in accordance with the project spec. 
+- However, for continuity, intentional comments should begin with a #, followed by a space (see tests for examples). 
 - For automated testing:
   - The first line of a test file (correctly commented) will be treated as a name.
   - To test "QUERY" operations with expected output, put the expected output in the line above the QUERY op with "##" preceding the output (see tests for examples).
