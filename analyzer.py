@@ -99,9 +99,17 @@ def parse_input():
             os.makedirs(base_output_filename)
     else:
         input_files = [input_filename]
+        dir = os.path.dirname(base_output_filename)
+        if not os.path.exists(dir):
+            os.makedirs(dir)
+
     for file in input_files:
-        with open(file) as input_file:
-            total_output = analyze(input_file)
+        try:
+            with open(file, "r") as input_file:
+                total_output = analyze(input_file)
+        except FileNotFoundError:
+            print("Input file " + file + " does not exist.")
+            continue
         if directory:
             output_filename = base_output_filename + "/" + os.path.splitext(
                 os.path.basename(file))[0] + "-output.txt"

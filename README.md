@@ -6,7 +6,7 @@
 
 1. Run in bash shell or modify permissions so that script is runnable (`chmod u+x analyze.sh`)
 2. Execute command: `./analyze.sh <path_to_input_file> <path_to_output_file>`
-   - Ex: `./analyze.sh tests/1.txt output/1.txt`. Note that this will not run if the "output" directory has not yet been created.
+   - Ex: `./analyze.sh tests/1.txt output/1.txt`. Note that this will create the output directory if it has not yet been created.
 
 #### Extra features
 
@@ -19,8 +19,8 @@
 
 ### Input file format  
 
-- Any incorrectly formatted command will be treated as a comment in accordance with the project spec. 
-- However, for continuity, intentional comments should begin with a #, followed by a space (see tests for examples). 
+- Any incorrectly formatted command will be treated as a comment in accordance with the project spec.
+- However, for continuity, intentional comments should begin with a #, followed by a space (see tests for examples).
 - For automated testing:
   - The first line of a test file (correctly commented) will be treated as a name.
   - To test "QUERY" operations with expected output, put the expected output in the line above the QUERY op with "##" preceding the output (see tests for examples).
