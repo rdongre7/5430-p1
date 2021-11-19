@@ -8,26 +8,31 @@ output_files = sorted([output_filename + "/" + f for f in os.listdir(output_file
     os.path.join(output_filename, f))])
 report = open("report.txt", "w")
 for i in range(len(input_files)):
-    input_file = open(input_files[i], "r")
-    output_file = open(output_files[i], "r").readlines()
+    file = open(input_files[i])
+    input_file = file.readlines()
+    file.close()
+    file = open(output_files[i])
+    output_file = file.readlines()
+    file.close()
+    name = input_file[0][input_file[0].index(" ") + 1:].strip()
     res = None
     is_success = "SUCCESSFUL"
     for j, line in enumerate(input_file):
         line = line.strip()
         output_file[j] = output_file[j].strip()
-        if "##" in line:
-            res = line.split(" ")[1]
-        if "Query" not in line:
+        if "##" in line or "Query" not in line:
+            if "##" in line:
+                res = line[line.index(" ") + 1:]
             if line != output_file[j]:
                 is_success = False
                 break
         else:
-            tokens = output_file[j].split(" ")
-            if res != tokens[len(tokens) - 1]:
+            if res != output_file[j]:
                 is_success = False
                 break
     if not is_success:
         status = " - UNSUCCESSFUL, error in line " + str(j+1)
     else:
         status = " - SUCCESS"
-    report.write("Test " + str(i+1) + status + "\n")
+    report.write(os.path.basename(
+        input_files[i]) + " - " + name + status + "\n")
