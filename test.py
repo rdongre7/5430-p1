@@ -36,3 +36,4 @@ for i in range(len(input_files)):
         status = " - SUCCESS"
     report.write(os.path.basename(
         input_files[i]) + " - " + name + status + "\n")
+report.close()
