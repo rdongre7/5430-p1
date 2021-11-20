@@ -82,7 +82,7 @@ def analyze(input_file):
         total_output += output + "\n"
     with open("time.txt", "w") as time_file:
         for val in times:
-            time_file.write(str(val * 1e-6) + "\n")
+            time_file.write(str(val) + "\n")
     return total_output
 
 
