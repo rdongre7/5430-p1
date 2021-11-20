@@ -59,10 +59,8 @@ class System:
 def analyze(input_file):
     total_output = ""
     system = System()
-    times = []
+    t = time.process_time_ns()
     for line in input_file:
-        t = time.process_time_ns()
-        print(t)
         line = line.strip()
         output = line
         input = line.split(", ")
@@ -78,13 +76,10 @@ def analyze(input_file):
             else:
                 exists_sequence = system.query(subj_name, obj, priv)
                 output += " " + exists_sequence
-        print(time.process_time_ns())
-        elapsed_time = time.process_time_ns() - t
-        times.append(elapsed_time)
         total_output += output + "\n"
+    elapsed_time = time.process_time_ns() - t
     with open("time.txt", "w") as time_file:
-        for val in times:
-            time_file.write(str(val) + "\n")
+        time_file.write(str(elapsed_time) + "\n")
     return total_output
 
 
