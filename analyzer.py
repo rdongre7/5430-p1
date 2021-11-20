@@ -61,11 +61,11 @@ def analyze(input_file):
     system = System()
     times = []
     for line in input_file:
+        t = time.process_time_ns()
         line = line.strip()
         output = line
         input = line.split(", ")
         if system.check_valid_command(input):
-            t = time.process_time_ns()
             command, subj_name, obj, priv = input[0], input[1], input[2], input[3]
             subj = system.subjects[subj_name]
             if priv == "T":
@@ -77,8 +77,8 @@ def analyze(input_file):
             else:
                 exists_sequence = system.query(subj_name, obj, priv)
                 output += " " + exists_sequence
-            elapsed_time = time.process_time_ns() - t
-            times.append(elapsed_time)
+        elapsed_time = time.process_time_ns() - t
+        times.append(elapsed_time)
         total_output += output + "\n"
     with open("time.txt", "w") as time_file:
         for val in times:

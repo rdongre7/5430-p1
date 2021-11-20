@@ -37,6 +37,3 @@ with open("tests/20.txt", "w") as file:
     file.write("# Scalability test - 40 subjects, 1 file\n")
     for i in range(1, 41):
         file.write("Add, s" + str(i) + ", o1, R\n")
-    for i in range(1, 41):
-        file.write("## Query, s" + str(i) + ", o1, R YES\n")
-        file.write("Query, s" + str(i) + ", o1, R\n")
