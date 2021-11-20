@@ -62,6 +62,7 @@ def analyze(input_file):
     times = []
     for line in input_file:
         t = time.process_time_ns()
+        print(t)
         line = line.strip()
         output = line
         input = line.split(", ")
@@ -77,6 +78,7 @@ def analyze(input_file):
             else:
                 exists_sequence = system.query(subj_name, obj, priv)
                 output += " " + exists_sequence
+        print(time.process_time_ns())
         elapsed_time = time.process_time_ns() - t
         times.append(elapsed_time)
         total_output += output + "\n"
